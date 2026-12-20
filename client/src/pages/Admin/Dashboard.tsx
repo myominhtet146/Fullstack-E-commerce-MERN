@@ -25,12 +25,12 @@ function Dashboard() {
   // total revenue
   const totalRevenue = data?.filter((order)=> 
     order.status === "paid" || order.status === "delivered"
-  ).reduce((total, order)=> total + Number(order.bill), 0)
+  ).reduce((total, order)=> total + Number(order.bill), 0) ?? 0
 
   // pending  orders
   const pendingOrders = data?.filter((order)=>
     order.status === "pending"
-  ).length
+  ).length ?? 0
 
   return (
     <div className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 lg:px-8">
