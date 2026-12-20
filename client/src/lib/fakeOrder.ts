@@ -1,0 +1,115 @@
+import type { Order } from "@/types/order";
+
+export const fakeOrders: Order[] = [
+  {
+    id: "ORD-001",
+    userId: "USER-001",
+    items: [
+      {
+        productId: "PROD-001",
+        name: "Black T-Shirt",
+        quantity: 2,
+        price: 10000,
+        image: "/images/black-tshirt.jpg",
+      },
+      {
+        productId: "PROD-002",
+        name: "Black Hoodie",
+        quantity: 1,
+        price: 20000,
+        image: "/images/black-hoodie.jpg",
+      },
+    ],
+    bill: 40000,
+    status: "paid",
+    createdAt: "2026-11-10T09:30:00Z",
+    updatedAt: "2026-11-10T10:00:00Z",
+    customer: "Mg Mg",
+  },
+  {
+    id: "ORD-002",
+    userId: "USER-002",
+    items: [
+      {
+        productId: "PROD-003",
+        name: "White Shirt",
+        quantity: 1,
+        price: 15000,
+        image: "/images/white-shirt.jpg",
+      },
+    ],
+    bill: 15000,
+    status: "pending",
+    createdAt: "2026-11-09T11:20:00Z",
+    updatedAt: "2026-11-09T11:20:00Z",
+    customer: "Aung Aung",
+  },
+  {
+    id: "ORD-003",
+    userId: "USER-003",
+    items: [
+      {
+        productId: "PROD-004",
+        name: "Black Jeans",
+        quantity: "2",
+        price: "30000",
+        image: "/images/black-jeans.jpg",
+      },
+    ],
+    bill: 60000,
+    status: "delivered",
+    createdAt: "2026-11-08T14:15:00Z",
+    updatedAt: "2026-11-11T08:00:00Z",
+    customer: "Su Su",
+  },
+  {
+    id: "ORD-004",
+    userId: "USER-004",
+    items: [
+      {
+        productId: "PROD-005",
+        name: "Black Gym Wear",
+        quantity: "1",
+        price: "20000",
+        image: "/images/black-gym.jpg",
+      },
+      {
+        productId: "PROD-003",
+        name: "White Shirt",
+        quantity: "2",
+        price: "15000",
+        image: "/images/white-shirt.jpg",
+      },
+    ],
+    bill: 50000,
+    status: "cancelled",
+    createdAt: "2026-11-07T16:45:00Z",
+    updatedAt: "2026-11-08T09:00:00Z",
+    customer: "Hla Hla",
+  },
+  {
+    id: "ORD-005",
+    userId: "USER-005",
+    items: [
+      {
+        productId: "PROD-002",
+        name: "Black Hoodie",
+        quantity: "2",
+        price: "20000",
+        image: "/images/black-hoodie.jpg",
+      },
+      {
+        productId: "PROD-004",
+        name: "Black Jeans",
+        quantity: "1",
+        price: "30000",
+        image: "/images/black-jeans.jpg",
+      },
+    ],
+    bill: 70000,
+    status: "paid",
+    createdAt: "2026-11-06T13:10:00Z",
+    updatedAt: "2026-11-06T13:30:00Z",
+    customer: "Kyaw Kyaw",
+  },
+];
