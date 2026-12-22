@@ -52,15 +52,15 @@ function Topbar({
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { isError, data: currentUser } = useCurrentUserQuery(undefined, {
-    skip: !userInfo,
+    skip : !userInfo
   });
 
   useEffect(() => {
-    if (isError || !userInfo) {
-      dispatch(clearUserInfo());
-      dispatch(apiSlice.util.resetApiState());
-    }
-  }, [isError, dispatch]);
+  if (isError || !userInfo) {
+    dispatch(clearUserInfo());
+    dispatch(apiSlice.util.resetApiState());
+  }
+}, [isError, dispatch]);
 
   const isAdmin = !!userInfo && currentUser?.role === "admin";
 
@@ -178,18 +178,15 @@ function Topbar({
                     </DropdownMenuItem>
                   )}
 
-                  {isAdmin ||
-                    (userInfo && (
-                      <DropdownMenuItem asChild>
-                        <Link
-                          to="/profile"
-                          className="flex cursor-pointer items-center gap-2 py-2"
-                        >
-                          <UserIcon size={17} />
-                          Profile
-                        </Link>
-                      </DropdownMenuItem>
-                    ))}
+                  <DropdownMenuItem asChild>
+                    <Link
+                      to="/profile"
+                      className="flex cursor-pointer items-center gap-2 py-2"
+                    >
+                      <UserIcon size={17} />
+                      Profile
+                    </Link>
+                  </DropdownMenuItem>
 
                   {isAdmin && (
                     <DropdownMenuItem asChild>
@@ -213,7 +210,7 @@ function Topbar({
                     disabled={isLoading}
                     className="cursor-pointer gap-2 py-2 text-red-600 focus:bg-red-50 focus:text-red-600"
                   >
-                    <LogOut size={17} />
+                    <LogOut size={17}/>
                     {isLoading ? "Logging out..." : "Logout"}
                   </DropdownMenuItem>
                 </DropdownMenuContent>

@@ -89,12 +89,12 @@ function Profile() {
                     <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-violet-100 shadow-md sm:h-32 sm:w-32">
                       <Avatar className="h-28 w-28">
                         <AvatarImage
-                          src={avator ?? userInfo?.avator?.[0].url ?? ""}
+                          src={avator ?? userInfo?.avator?.[0]?.url ?? ""}
                           className="object-cover"
                         />
-                        {!userInfo?.avator?.[0].url && (
+                        {!userInfo?.avator?.[0]?.url && (
                           <AvatarFallback>
-                            {userInfo?.name.slice(0, 3)}
+                            {userInfo?.name.slice(0, 3) ?? "USER"}
                           </AvatarFallback>
                         )}
                       </Avatar>
