@@ -171,7 +171,7 @@ function CartDrawer({ isCartOpen, toggleCart }: CartDrawerProps) {
                 <div className="flex justify-between items-center text-sm text-gray-600">
                   <span>Subtotal</span>
                   <span className="font-medium text-gray-900">
-                    {subtotal.toLocaleString()} MMK
+                    $ {subtotal.toLocaleString()}
                   </span>
                 </div>
 
@@ -189,7 +189,7 @@ function CartDrawer({ isCartOpen, toggleCart }: CartDrawerProps) {
                     Total
                   </span>
                   <span className="text-lg font-bold text-gray-900">
-                    {bill.toLocaleString()} MMK
+                    $ {bill.toLocaleString()}
                   </span>
                 </div>
               </div>

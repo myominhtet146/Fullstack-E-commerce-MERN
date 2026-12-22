@@ -143,7 +143,7 @@ function ConfirmOrder() {
                       </h3>
 
                       <p className="mt-1 text-sm text-gray-500">
-                        Unit Price: {product.price.toLocaleString()} MMK
+                        Unit Price: $ {product.price.toLocaleString()}
                       </p>
 
                       <p className="mt-1 text-sm text-gray-500">
@@ -156,7 +156,7 @@ function ConfirmOrder() {
                       <p className="text-xs text-gray-500">Subtotal</p>
 
                       <p className="font-bold text-gray-900">
-                        {subtotal.toLocaleString()} MMK
+                        $ {subtotal.toLocaleString()}
                       </p>
                     </div>
                   </div>
@@ -171,7 +171,7 @@ function ConfirmOrder() {
                 </span>
 
                 <span className="text-xl font-bold text-slate-950 sm:text-2xl">
-                  {Number(data.bill)} MMK
+                  $ {Number(data.bill)}
                 </span>
               </div>
             </div>
