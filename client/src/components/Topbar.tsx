@@ -217,7 +217,7 @@ function Topbar({
               </DropdownMenu>
             ) : (
               <a
-                href="/login"
+                href=""
                 aria-label="Log in"
                 className="rounded-full p-2 transition hover:bg-white/10"
               >
