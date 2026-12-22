@@ -216,13 +216,13 @@ function Topbar({
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <a
-                href=""
+              <Link
+                to={"/login"}
                 aria-label="Log in"
                 className="rounded-full p-2 transition hover:bg-white/10"
               >
                 <LogIn size={23} />
-              </a>
+              </Link>
             )}
 
             {isAdmin && (
