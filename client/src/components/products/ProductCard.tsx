@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import RatingCoveter from "../../common/RatingCoveter";
+import { Link } from "react-router-dom";
 
 interface ProductCardProps {
   name: string;
@@ -21,21 +22,21 @@ function ProductCard({
   return (
     <article className="group min-w-0">
       <div className="relative aspect-3/4 overflow-hidden rounded-xl bg-gray-100 sm:rounded-2xl border-2 border-gray-300">
-        <a href={`/products/${id}`} className="h-full w-full">
+        <Link to={`/products/${id}`} className="h-full w-full">
           <img
             src={image}
             alt={name}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
-        </a>
+        </Link>
 
 
-        <a
-          href={`/products/${id}`}
+        <Link
+          to={`/products/${id}`}
           className="absolute bottom-2 left-2 right-2 flex items-center justify-center gap-2 rounded-lg bg-gray-200 py-2.5 text-xs font-semibold text-gray-900 shadow-xs transition hover:bg-orange-500 hover:text-white sm:bottom-3 sm:left-3 sm:right-3 sm:text-sm"
         >
           View Product <ArrowUpRight size={16} />
-        </a>
+        </Link>
       </div>
 
       <div className="pt-3 sm:pt-4">
@@ -45,7 +46,7 @@ function ProductCard({
         </p>
         <RatingCoveter count={ratingCount} />
         <span className="text-lg font-bold text-gray-900 sm:text-base mt-2">
-          {price}
+          $ {price}
         </span>
       </div>
     </article>

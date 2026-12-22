@@ -5,7 +5,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const categories = ["T-shirt", "Hoodie", "Shirt", "Gym", "Short", "Jeans"];
+const categories = ["T-shirt", "Hoodie", "Short", "Jeans"];
 
 interface SecondarybarProps {
   isMobileMenuOpen: boolean;

@@ -117,7 +117,7 @@ function ProductDetails() {
 
             {/* Price */}
             <span className="text-3xl mt-5 font-bold tracking-tight text-gray-900">
-              {product.price} MMK
+              $ {product.price}
             </span>
 
             <div className="my-6 border-t border-gray-200" />

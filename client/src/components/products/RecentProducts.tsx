@@ -88,7 +88,7 @@ function RecentProducts({ data }: RecentProductsProps) {
                     </p>
 
                     <p className="mt-1 text-sm font-bold text-slate-900">
-                      {Number(product.price).toLocaleString()} MMK
+                      $ {Number(product.price).toLocaleString()}
                     </p>
                   </div>
 
