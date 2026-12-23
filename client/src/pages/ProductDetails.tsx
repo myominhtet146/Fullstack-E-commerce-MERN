@@ -235,7 +235,7 @@ function ProductDetails() {
                 </button>
               </div>
 
-              {!isAdmin && <button
+              {!isAdmin || !userInfo && <button
                 type="button"
                 disabled={product.instock_count === 0 && !IsAdmin}
                 className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition hover:bg-gray-800 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 disabled:hover:bg-gray-300 disabled:active:scale-100"
