@@ -3,8 +3,8 @@ import ProductList from "../components/products/ProductList";
 import { useGetFeaturedQuery, useGetNewArrivalsQuery } from "@/stores/slices/productApi";
 
 function Home() {
-  const {data : newArrivals = []} = useGetNewArrivalsQuery(undefined);
-  const {data : featured = []}= useGetFeaturedQuery(undefined);
+  const {data : newArrivals = [], isLoading : arrivalLoading} = useGetNewArrivalsQuery(undefined);
+  const {data : featured = [], isLoading : featuredLoading}= useGetFeaturedQuery(undefined);
 
   return (
     <main className="min-h-screen bg-white">
@@ -42,12 +42,12 @@ function Home() {
 
       <section className="mt-16">
         <h1 className="font-bold text-2xl mb-6 text-center">NEW ARRIVALS</h1>
-        <ProductList products={newArrivals}/>
+        <ProductList products={newArrivals} isLoading={arrivalLoading}/>
       </section>
 
       <section className="mt-16">
         <h1 className="font-bold text-2xl mb-6 text-center">BEST DEALS</h1>
-        <ProductList products={featured}/>
+        <ProductList products={featured} isLoading={featuredLoading}/>
       </section>
     </main>
   );

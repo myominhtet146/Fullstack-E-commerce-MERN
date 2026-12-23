@@ -12,7 +12,7 @@ function Loader({
   return (
     <div
       className={`flex w-full flex-col items-center justify-center gap-4 ${
-        fullScreen ? "min-h-screen bg-white" : "min-h-[250px] py-12"
+        fullScreen ? "min-h-screen bg-white" : "min-h-62.5 py-12"
       }`}
     >
       {/* Spinner */}

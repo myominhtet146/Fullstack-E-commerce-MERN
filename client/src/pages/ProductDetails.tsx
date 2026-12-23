@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 import IsAdmin from "./protector/IsAdmin";
 import type { RootState } from "@/stores";
 import { useCurrentUserQuery } from "@/stores/slices/userApi";
+import Loader from "@/components/Loader";
 
 function ProductDetails() {
   const {id} = useParams();
@@ -39,7 +40,7 @@ function ProductDetails() {
     }
   },[product])
 
-  if(isLoading) return <p>Loading Products ...</p>
+  if(isLoading) return <Loader />
   if(!product) return <p>Products are not found.</p>
 
   const addToCartHandler = ()=>{
