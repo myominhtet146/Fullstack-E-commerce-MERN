@@ -51,7 +51,7 @@ function Footer() {
           {/* Social Media */}
           <div className="mt-6 flex items-center gap-3">
             <a
-              href="https://www.facebook.com/"
+              href="/"
               target="_blank"
               rel="noreferrer"
               aria-label="Facebook"
@@ -61,7 +61,7 @@ function Footer() {
             </a>
 
             <a
-              href="https://www.instagram.com/"
+              href="/"
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
@@ -71,7 +71,7 @@ function Footer() {
             </a>
 
             <a
-              href="https://www.youtube.com/"
+              href="/"
               target="_blank"
               rel="noreferrer"
               aria-label="YouTube"
@@ -95,17 +95,17 @@ function Footer() {
               </a>
             </li>
             <li>
-              <a href="/products" className="transition hover:text-orange-500">
-                Shop All
+              <a href="/products/filter" className="transition hover:text-orange-500">
+                Shop
               </a>
             </li>
             <li>
-              <a href="/new-arrivals" className="transition hover:text-orange-500">
+              <a href="/" className="transition hover:text-orange-500">
                 New Arrivals
               </a>
             </li>
             <li>
-              <a href="/categories" className="transition hover:text-orange-500">
+              <a href="/" className="transition hover:text-orange-500">
                 Categories
               </a>
             </li>
@@ -130,27 +130,27 @@ function Footer() {
 
           <ul className="space-y-3 text-sm">
             <li>
-              <a href="/faq" className="transition hover:text-orange-500">
+              <a href="/" className="transition hover:text-orange-500">
                 FAQs
               </a>
             </li>
             <li>
-              <a href="/shipping" className="transition hover:text-orange-500">
+              <a href="/" className="transition hover:text-orange-500">
                 Shipping Information
               </a>
             </li>
             <li>
-              <a href="/returns" className="transition hover:text-orange-500">
+              <a href="/" className="transition hover:text-orange-500">
                 Returns & Exchanges
               </a>
             </li>
             <li>
-              <a href="/privacy-policy" className="transition hover:text-orange-500">
+              <a href="/" className="transition hover:text-orange-500">
                 Privacy Policy
               </a>
             </li>
             <li>
-              <a href="/terms" className="transition hover:text-orange-500">
+              <a href="/" className="transition hover:text-orange-500">
                 Terms & Conditions
               </a>
             </li>

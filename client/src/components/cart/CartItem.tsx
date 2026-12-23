@@ -65,7 +65,7 @@ function CartItem({
         <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="mb-1 text-sm font-bold text-gray-900 sm:text-base">
-              {price} MMK
+              $ {price}
             </p>
           </div>
 

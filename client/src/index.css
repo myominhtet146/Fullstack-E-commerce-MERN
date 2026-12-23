@@ -247,3 +247,66 @@
 .tiptap-content ol {
   list-style-type: decimal;
 }
+
+
+/* Desktop */
+.Toastify__toast-container {
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  padding: 0;
+}
+
+/* Toast Design */
+.Toastify__toast {
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 14px;
+  min-height: 64px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Toast Body */
+.Toastify__toast-body {
+  padding: 4px 0;
+  line-height: 1.5;
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+  .Toastify__toast-container {
+    width: calc(100vw - 24px);
+    max-width: none;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 0;
+  }
+
+  .Toastify__toast {
+    margin-bottom: 8px;
+    border-radius: 10px;
+    min-height: 56px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .Toastify__toast-body {
+    margin: 0;
+    padding: 4px 0;
+  }
+}
+
+/* Small Mobile */
+@media screen and (max-width: 360px) {
+  .Toastify__toast-container {
+    width: calc(100vw - 20px);
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .Toastify__toast {
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+}
