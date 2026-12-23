@@ -11,7 +11,6 @@ import { useGetProductByIdQuery } from "@/stores/slices/productApi";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "@/stores/slices/cart";
 import { toast } from "react-toastify";
-import IsAdmin from "./protector/IsAdmin";
 import type { RootState } from "@/stores";
 import { useCurrentUserQuery } from "@/stores/slices/userApi";
 import Loader from "@/components/Loader";
@@ -235,9 +234,9 @@ function ProductDetails() {
                 </button>
               </div>
 
-              {!isAdmin || !userInfo && <button
+              {userInfo && !isAdmin && <button
                 type="button"
-                disabled={product.instock_count === 0 && !IsAdmin}
+                disabled={product.instock_count === 0}
                 className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition hover:bg-gray-800 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 disabled:hover:bg-gray-300 disabled:active:scale-100"
                 onClick={addToCartHandler}
               >

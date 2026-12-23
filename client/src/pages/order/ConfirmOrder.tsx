@@ -19,7 +19,9 @@ function ConfirmOrder() {
   const sessionId = searchParams.get("session_id");
   const dispatch = useDispatch();
 
-  const { data, isLoading, isError } = useConfirmSessionQuery(sessionId!);
+  const { data, isLoading, isError } = useConfirmSessionQuery(sessionId ?? "", {
+    skip : !sessionId
+  });
 
   useEffect(() => {
     if (data) {
@@ -86,7 +88,7 @@ function ConfirmOrder() {
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
-              to="/"
+              to="/products/filter"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
             >
               <ShoppingBag size={18} />
@@ -124,11 +126,11 @@ function ConfirmOrder() {
 
           <div className="p-5 sm:p-7">
             <h3 className="mb-4 text-sm font-semibold text-slate-500">
-              ORDER ITEMS ({data.items.length})
+              ORDER ITEMS ({data?.items?.length ?? 0})
             </h3>
 
             <div className="space-y-4">
-              {data?.items.map((product, index) => {
+              {data?.items?.map((product, index) => {
                 const subtotal = product.price * product.quantity;
 
                 return (
