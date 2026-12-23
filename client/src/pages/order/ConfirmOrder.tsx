@@ -26,6 +26,7 @@ function ConfirmOrder() {
   useEffect(() => {
     if (data) {
       dispatch(clearCart());
+      console.log(data)
     }
   }, [data, dispatch]);
 
