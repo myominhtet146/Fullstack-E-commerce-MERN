@@ -9,7 +9,7 @@ import {
   Package,
   ShoppingBag,
 } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import { Link } from "react-router-dom";
@@ -19,20 +19,28 @@ function ConfirmOrder() {
   const sessionId = searchParams.get("session_id");
   const dispatch = useDispatch();
 
-  const { data, isLoading, isError } = useConfirmSessionQuery(sessionId!);
+  const [pollingInterval, setPollingInterval] = useState(2000);
+
+  const { data, isLoading, isError, error } = useConfirmSessionQuery(sessionId ?? "", {
+    skip : !sessionId,
+    pollingInterval
+  });
 
   useEffect(() => {
-    if (data) {
+    if (data?.status === "completed") {
       dispatch(clearCart());
+      setPollingInterval(0)
     }
   }, [data, dispatch]);
 
-  if (isLoading) {
-    return <Loader />;
-  }
+  useEffect(() => {
+    if (isError) {
+      console.error("Confirm order error:", error);
+    }
+  }, [isError, error]);
 
   // Missing session ID or failed confirmation
-  if (!sessionId || isError || !data) {
+  if (!sessionId || isError) {
     return (
       <div className="min-h-[70vh] bg-slate-50 px-4 py-12 flex items-center justify-center">
         <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-lg">
@@ -58,6 +66,25 @@ function ConfirmOrder() {
       </div>
     );
   }
+
+  if (isLoading) {
+    return <Loader />;
+  }
+
+   if (!data || data.status === "processing") {
+    return (
+      <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 bg-white px-4">
+        <Loader />
+
+        <p className="text-center text-sm text-gray-500">
+          Your payment was received. We are confirming your order...
+        </p>
+      </div>
+    );
+  }
+
+  // Order is confirmed
+  const order = data.order;
 
   return (
     <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
@@ -124,11 +151,11 @@ function ConfirmOrder() {
 
           <div className="p-5 sm:p-7">
             <h3 className="mb-4 text-sm font-semibold text-slate-500">
-              ORDER ITEMS ({data.items.length})
+              ORDER ITEMS ({order.items.length})
             </h3>
 
             <div className="space-y-4">
-              {data?.items.map((product, index) => {
+              {order?.items.map((product, index) => {
                 const subtotal = product.price * product.quantity;
 
                 return (
@@ -171,7 +198,7 @@ function ConfirmOrder() {
                 </span>
 
                 <span className="text-xl font-bold text-slate-950 sm:text-2xl">
-                  $ {Number(data.bill)}
+                  $ {Number(order.bill)}
                 </span>
               </div>
             </div>
