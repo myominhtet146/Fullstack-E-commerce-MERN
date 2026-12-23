@@ -11,7 +11,7 @@ function ProductList({ products, isLoading }: ProductListProps) {
   return (
     <main className="grid grid-cols-2 px-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:px-3 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-4 lg:gap-x-6 ">
       {isLoading ? (
-        Array.from({ length: 8 }).map((_, index) => (
+        Array.from({ length: 4 }).map((_, index) => (
           <ProductCardSkeleton key={index} />
         ))
       ) : products.length > 0 ? (

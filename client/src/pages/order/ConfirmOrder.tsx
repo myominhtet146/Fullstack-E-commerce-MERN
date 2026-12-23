@@ -19,13 +19,20 @@ function ConfirmOrder() {
   const sessionId = searchParams.get("session_id");
   const dispatch = useDispatch();
 
-  const { data, isLoading, isError } = useConfirmSessionQuery(sessionId!);
+  const { data, isLoading, isError } = useConfirmSessionQuery(sessionId ?? "", {
+    skip : !sessionId,
+    pollingInterval : 2000
+  });
 
   useEffect(() => {
     if (data) {
       dispatch(clearCart());
     }
-  }, [data, dispatch]);
+
+    if(isError){
+      console.error("Confirm order error")
+    }
+  }, [data, dispatch, isError]);
 
   if (isLoading) {
     return <Loader />;
