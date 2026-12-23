@@ -1,16 +1,6 @@
 import type { Order, OrderItem } from "@/types/order";
 import { apiSlice } from "./api";
 
-export type ConfirmOrderResponse =
-  | {
-      status: "processing";
-      message: string;
-    }
-  | {
-      status: "completed";
-      order: Order;
-    };
-
 export const orderApiSlice = apiSlice.injectEndpoints({
     endpoints : (builder)=>({
         createCheckoutSession : builder.mutation<{url : string}, {items : OrderItem[], bill : Number}>({
@@ -20,7 +10,7 @@ export const orderApiSlice = apiSlice.injectEndpoints({
                 body : data
             })
         }),
-        confirmSession : builder.query<ConfirmOrderResponse, string>({
+        confirmSession : builder.query<Order, string>({
             query : (session_id)=> ({
                 url : `/confirm-order/${session_id}`
             })
