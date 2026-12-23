@@ -26,8 +26,6 @@ function ConfirmOrder() {
   useEffect(() => {
     if (data) {
       dispatch(clearCart());
-      console.log("Confirm Order API Response:", data);
-
     }
   }, [data, dispatch]);
 

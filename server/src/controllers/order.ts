@@ -72,15 +72,18 @@ export const confirmSessionId = asyncHandler(
         status: "processing",
         message: "Payment is being verified.",
       });
+      return
+      
     }
 
     const order = await Order.findOne({ stripeSessionId: session.id });
 
     if (!order) {
-       res.status(200).json({
+      res.status(200).json({
         status: "processing",
         message: "Your order is being created.",
       });
+      return
     }
 
     res.status(200).json({status : "completed", order});
