@@ -31,7 +31,7 @@ function Home() {
               with Fashion Vibe.
             </p>
             <a
-              href="/"
+              href="/products/filter"
               className="mt-8 inline-flex items-center gap-3 rounded-full bg-orange-500 text-white px-6 py-3 text-sm font-bold transition hover:bg-orange-600 sm:px-8 sm:py-4"
             >
               Shop Now <ArrowRight size={18} />

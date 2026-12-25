@@ -72,7 +72,7 @@ function Secondarybar({
             className="block py-4 text-base text-gray-700 transition hover:text-black"
             onClick={closeMobileMenu}
           >
-            <Link to={"/"}>Shop</Link>
+            <Link to={"/products/filter"}>Shop</Link>
           </li>
           <li
             className="block py-4 text-base text-gray-700 transition hover:text-black"
@@ -101,13 +101,13 @@ function Secondarybar({
             className="block py-4 text-base text-gray-700 transition hover:text-black"
             onClick={closeMobileMenu}
           >
-            <Link to={"/"}>About Us</Link>
+            <Link to={"/about"}>About Us</Link>
           </li>
           <li
             className="block py-4 text-base text-gray-700 transition hover:text-black"
             onClick={closeMobileMenu}
           >
-            <Link to={"/"}>Contact</Link>
+            <Link to={"/contact"}>Contact</Link>
           </li>
         </ul>
       )}
