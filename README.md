@@ -8,6 +8,7 @@ The platform also provides an admin dashboard for managing products, customers, 
 
 🛒 Customer Features
 
+
 User registration and login.
 
 Secure authentication using HTTP-only cookies.
@@ -32,7 +33,9 @@ View order details and order history.
 
 Responsive design for desktop, tablet, and mobile devices.
 
+
 ⚙️ Admin Features
+
 
 Admin authentication and authorization.
 
@@ -50,7 +53,9 @@ Update order statuses.
 
 Monitor store performance through dashboard charts.
 
+
 💳 Payment Integration
+
 
 Stripe Checkout integration.
 
@@ -64,9 +69,12 @@ Automatic order creation after successful payment.
 
 Inventory stock updates after successful checkout.
 
+
 🧰 Tech Stack
 
+
 Frontend
+
 
 React.js
 
@@ -90,9 +98,9 @@ Zod
 
 Lucide React
 
-Recharts
 
 Backend
+
 
 Node.js
 
@@ -110,7 +118,8 @@ Cookie Parser
 
 Stripe API
 
-Tools & Services
+
+⚙️ Tools & Services
 
 Git & GitHub
 
@@ -119,4 +128,6 @@ Postman / Thunder Client
 MongoDB Atlas
 
 Stripe
+
+
 
